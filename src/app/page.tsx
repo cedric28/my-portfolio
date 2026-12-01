@@ -6,18 +6,18 @@ import { Projects } from "@/components/sections/Projects";
 import { Timeline } from "@/components/sections/Timeline";
 import { Contact } from "@/components/sections/Contact";
 
-export default function Home() {
-  return (
-    <>
-      <Navbar />
-      <main className="relative z-[1] flex flex-col">
-        <Hero />
-        <About />
-        <TechStack />
-        <Projects />
-        <Timeline />
-        <Contact />
-      </main>
-    </>
-  );
-}
+const Home = () => (
+  <>
+    <Navbar />
+    <main className="relative z-[1] flex flex-col">
+      <Hero />
+      <About />
+      <TechStack />
+      <Projects />
+      <Timeline />
+      <Contact />
+    </main>
+  </>
+);
+
+export default Home;

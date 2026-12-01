@@ -5,6 +5,7 @@ export type Experience = {
   end: string;
   bullets: string[];
   tech: string[];
+  context?: string;
 };
 
 export const experience: Experience[] = [
@@ -12,9 +13,9 @@ export const experience: Experience[] = [
     company: "MTMGroup",
     role: "Sr. Frontend Developer · Contractor",
     start: "Oct 2025",
-    end: "Nov 2026",
+    end: "Dec 2026",
     bullets: [
-      "Developing and maintaining 4 online casino brands (SpinBet, SpinBit, Casiny, VegaStars).",
+      "Developing and maintaining 8 online casino brands (SpinBet, SpinBit, Casiny, VegaStars, VoltRush, RoyaleRush, The Black Room, Smokos).",
       "Building reusable UI components using Atomic Design, documented in Storybook.",
       "Delivering core casino modules: wallet, cashier, VIP, referral, and tournaments.",
       "Integrating REST APIs and real-time features (Pusher) with i18n and WCAG 2.1 AA support.",
@@ -94,6 +95,8 @@ export const experience: Experience[] = [
     role: "Sr. Software Engineer",
     start: "Oct 2022",
     end: "Jul 2023",
+    context:
+      "Part of Deutsche Post DHL Group, the world's largest logistics company (headquartered in Bonn, Germany) — operating express, freight, and supply-chain services across 220+ countries.",
     bullets: [
       "Developed and maintained microservice APIs.",
       "Performed Excel data transformations using SQL Server and Visual Studio SSIS.",

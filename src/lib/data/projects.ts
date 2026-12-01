@@ -45,6 +45,42 @@ export const projects: Project[] = [
       "Casino brand featuring rewards, cashier, and real-time updates via Pusher.",
     tech: ["nextdotjs", "react", "typescript", "mui", "storybook", "framer"],
   },
+  {
+    id: "voltrush",
+    title: "VoltRush",
+    company: "MTMGroup",
+    url: "https://www.voltrush.com/",
+    description:
+      "High-energy casino brand with wallet, cashier, VIP, and real-time gameplay.",
+    tech: ["nextdotjs", "react", "typescript", "mui", "storybook", "framer"],
+  },
+  {
+    id: "royalerush",
+    title: "RoyaleRush",
+    company: "MTMGroup",
+    url: "https://royalerush.com/",
+    description:
+      "Casino platform with tournaments, referrals, and atomic-designed UI components.",
+    tech: ["nextdotjs", "react", "typescript", "mui", "storybook", "framer"],
+  },
+  {
+    id: "theblackroom",
+    title: "The Black Room",
+    company: "MTMGroup",
+    url: "https://theblackroom.vip/",
+    description:
+      "VIP-focused casino brand with premium UX, cashier, and loyalty rewards.",
+    tech: ["nextdotjs", "react", "typescript", "mui", "storybook", "framer"],
+  },
+  {
+    id: "smokos",
+    title: "Smokos",
+    company: "MTMGroup",
+    url: "https://www.smokos.com/",
+    description:
+      "Casino brand with multi-language support, CMS-driven content, and Pusher integrations.",
+    tech: ["nextdotjs", "react", "typescript", "mui", "storybook", "framer"],
+  },
 
   // Collins Aerospace via ERNI
   {

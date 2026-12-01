@@ -1,4 +1,4 @@
-export type TechCategory = "frontend" | "backend" | "database" | "devops" | "testing";
+export type TechCategory = "frontend" | "backend" | "database" | "devops" | "testing" | "ai";
 
 export type TechItem = {
   slug: string; // simpleicons slug (used in /cdn.simpleicons.org/{slug}) OR internal key when iconOverride is set
@@ -76,6 +76,11 @@ export const techStack: TechItem[] = [
   },
   { slug: "sentry", name: "Sentry", color: "362D59", category: "devops" },
   { slug: "grafana", name: "Grafana", color: "F46800", category: "devops" },
+
+  // AI Tools
+  { slug: "claude", name: "Claude", color: "D97757", category: "ai" },
+  { slug: "githubcopilot", name: "GitHub Copilot", color: "FFFFFF", category: "ai" },
+  { slug: "cursor", name: "Cursor", color: "FFFFFF", category: "ai" },
 ];
 
 export const techBySlug = Object.fromEntries(techStack.map((t) => [t.slug, t]));
@@ -86,9 +91,10 @@ export const categoryLabels: Record<TechCategory, string> = {
   database: "Databases",
   testing: "Testing",
   devops: "DevOps & Cloud",
+  ai: "AI Tools",
 };
 
-export function iconUrl(slug: string, color?: string): string {
+export const iconUrl = (slug: string, color?: string): string => {
   const item = techBySlug[slug];
   if (item?.iconOverride) return item.iconOverride;
   return color ? `https://cdn.simpleicons.org/${slug}/${color}` : `https://cdn.simpleicons.org/${slug}`;

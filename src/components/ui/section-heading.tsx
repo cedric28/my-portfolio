@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/reveal";
 
 type Props = {
   eyebrow?: string;
@@ -8,7 +9,7 @@ type Props = {
   className?: string;
 };
 
-export function SectionHeading({ eyebrow, title, description, align = "left", className }: Props) {
+export const SectionHeading = ({ eyebrow, title, description, align = "left", className }: Props) => {
   return (
     <div
       className={cn(
@@ -18,15 +19,17 @@ export function SectionHeading({ eyebrow, title, description, align = "left", cl
       )}
     >
       {eyebrow && (
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-violet-300/80">
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-violet-400">
           {eyebrow}
         </span>
       )}
-      <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white">
-        {title}
-      </h2>
+      <Reveal
+        as="h2"
+        text={title}
+        className="text-3xl md:text-5xl font-semibold tracking-tight text-foreground"
+      />
       {description && (
-        <p className="max-w-2xl text-zinc-400 leading-relaxed">{description}</p>
+        <p className="max-w-2xl text-muted leading-relaxed">{description}</p>
       )}
     </div>
   );

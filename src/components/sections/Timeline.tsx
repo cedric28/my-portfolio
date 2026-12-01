@@ -7,12 +7,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experience } from "@/lib/data/experience";
 import { techBySlug, iconUrl } from "@/lib/data/techStack";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { SectionBackdrop } from "@/components/ui/section-backdrop";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export function Timeline() {
+export const Timeline = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
 
@@ -57,16 +58,17 @@ export function Timeline() {
   }, []);
 
   return (
-    <section id="experience" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <section id="experience" className="relative py-24 md:py-32 overflow-hidden">
+      <SectionBackdrop ghost="JOURNEY" ghostAlign="left" glow="tl" glowTone="b" />
+      <div className="relative mx-auto max-w-6xl px-6 md:px-10 z-[1]">
         <SectionHeading
-          eyebrow="Journey"
+          eyebrow="04 · Journey"
           title="Where I've been."
           description="Every stop shaped how I think about product, code, and shipping."
         />
 
         <div ref={rootRef} className="relative mt-16 pl-8 md:pl-0">
-          <div className="absolute left-3 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-white/[0.06]" />
+          <div className="absolute left-3 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-foreground/[0.06]" />
           <div
             ref={lineRef}
             className="absolute left-3 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 origin-top bg-gradient-to-b from-violet-500 via-cyan-400 to-transparent"
@@ -87,16 +89,22 @@ export function Timeline() {
                   />
 
                   <div className={isLeft ? "md:col-start-1 md:pr-8 md:text-right" : "md:col-start-2 md:pl-8"}>
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur p-5 hover:border-white/20 transition-colors">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-violet-300/80 mb-2">
+                    <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] backdrop-blur p-5 hover:border-foreground/20 transition-colors">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-violet-400 mb-2">
                         {exp.start} — {exp.end}
                       </div>
-                      <h3 className="text-lg font-semibold text-white leading-tight">
+                      <h3 className="text-lg font-semibold text-foreground leading-tight">
                         {exp.company}
                       </h3>
-                      <p className="text-sm text-zinc-400 mt-1">{exp.role}</p>
+                      <p className="text-sm text-muted mt-1">{exp.role}</p>
 
-                      <ul className={`mt-4 space-y-1.5 text-sm text-zinc-400 leading-relaxed ${isLeft ? "md:text-right" : ""}`}>
+                      {exp.context && (
+                        <p className={`mt-3 text-xs italic text-muted/80 leading-relaxed ${isLeft ? "md:text-right" : ""}`}>
+                          {exp.context}
+                        </p>
+                      )}
+
+                      <ul className={`mt-4 space-y-1.5 text-sm text-muted leading-relaxed ${isLeft ? "md:text-right" : ""}`}>
                         {exp.bullets.map((b, bi) => (
                           <li key={bi} className="list-none">
                             {b}
@@ -112,7 +120,7 @@ export function Timeline() {
                             <span
                               key={slug}
                               title={t.name}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/[0.03]"
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-foreground/10 bg-foreground/[0.03]"
                             >
                               <Image
                                 src={iconUrl(t.slug, t.color)}

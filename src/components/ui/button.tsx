@@ -10,9 +10,9 @@ const buttonVariants = cva(
         primary:
           "bg-gradient-to-r from-violet-500 to-cyan-400 text-zinc-950 hover:shadow-[0_0_30px_-4px_rgba(139,92,246,0.6)] hover:scale-[1.02]",
         secondary:
-          "bg-white/5 text-zinc-100 border border-white/10 backdrop-blur hover:bg-white/10 hover:border-white/20",
+          "bg-foreground/5 text-foreground border border-foreground/10 backdrop-blur hover:bg-foreground/10 hover:border-foreground/20",
         ghost:
-          "text-zinc-300 hover:text-white hover:bg-white/5",
+          "text-foreground/80 hover:text-foreground hover:bg-foreground/5",
       },
       size: {
         sm: "h-9 px-4",
@@ -32,8 +32,8 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
     asChild?: boolean;
   };
 
-export function Button({ className, variant, size, ...props }: ButtonProps) {
-  return <button className={cn(buttonVariants({ variant, size }), className)} {...props} />;
-}
+export const Button = ({ className, variant, size, ...props }: ButtonProps) => (
+  <button className={cn(buttonVariants({ variant, size }), className)} {...props} />
+);
 
 export { buttonVariants };

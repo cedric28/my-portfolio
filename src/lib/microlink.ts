@@ -1,4 +1,4 @@
-export function screenshotUrl(url: string, viewport: "desktop" | "mobile" = "desktop") {
+export const screenshotUrl = (url: string, viewport: "desktop" | "mobile" = "desktop") => {
   const params = new URLSearchParams({
     url,
     screenshot: "true",
